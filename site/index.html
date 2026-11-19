@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Личный учебник испанского: слова по урокам и пополняемый сборник грамматики.">
+  <title>Español — мой учебник</title>
+  <link rel="stylesheet" href="styles.css"><script src="content.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#overview"><span class="brand-mark">ñ</span><span>Español<small>МОЙ УЧЕБНИК</small></span></a>
+  <nav aria-label="Основная навигация">
+    <a href="#overview" data-nav="overview"><span aria-hidden="true">◫</span> Обзор</a>
+    <a href="#lessons" data-nav="lessons"><span aria-hidden="true">▤</span> Слова по урокам <b id="lesson-count"></b></a>
+    <a href="#grammar" data-nav="grammar"><span aria-hidden="true">Aa</span> Грамматика <b id="rule-count"></b></a>
+  </nav>
+  <div class="sidebar-bottom"><p>Понемногу, каждый урок.</p><small>Собирай слова и возвращайся к правилам.</small></div>
+</aside>
+<main>
+  <header class="topbar"><span>Личное пространство для испанского</span><div><button id="import" class="quiet">Импорт</button><button id="export" class="quiet">Скачать копию</button></div></header>
+  <div class="workspace">
+    <section id="overview" class="view" aria-labelledby="overview-title">
+      <div class="eyebrow">ТВОЙ УЧЕБНЫЙ МАРШРУТ</div>
+      <h1 id="overview-title">От урока к уроку</h1>
+      <p class="lead">Новые слова — в свою тему.<br>Новые правила — в общий сборник.</p>
+      <div class="welcome"><div><span class="pill">Сначала структура</span><h2>Учебник, который растёт вместе с тобой</h2><p>Здесь пока несколько примеров из нашего урока. После каждого занятия добавляй отдельный набор слов, а грамматику постепенно дополняй.</p><a href="#lessons" class="button primary">Посмотреть первый урок</a></div><div class="word-art" aria-hidden="true"><span>hola</span><span>aprender</span><strong>ñ</strong><span>cada día</span></div></div>
+      <div class="section-heading"><h2>Что будет внутри</h2><span class="muted">Два раздела, одна привычка</span></div>
+      <div class="structure-grid"><a class="structure-card" href="#lessons"><div class="card-icon">ES</div><h3>Слова по урокам</h3><p>Каждое занятие — отдельная тема с датой, словами и выражениями.</p><div class="mini-columns"><span>Español</span><span>Русский</span><span>English</span></div><p class="card-detail">Формы глагола и примеры раскрываются рядом со словом.</p><span class="text-link">Открыть словарь</span></a><a class="structure-card" href="#grammar"><div class="card-icon mint">Aa</div><h3>Общая грамматика</h3><p>Все правила в одном месте: короткое объяснение, конструкция и пример с переводом.</p><div class="example-line">estar + gerundio</div><p class="card-detail">Новое правило можно связать с темой урока.</p><span class="text-link">Открыть правила</span></a></div>
+      <div class="workflow"><h2>После следующего урока</h2><ol><li><b>Создай тему</b><span>Название и дата занятия.</span></li><li><b>Добавь слова</b><span>Три языка и нужные формы.</span></li><li><b>Дополни грамматику</b><span>Новое правило или уточнение старого.</span></li></ol></div>
+    </section>
+    <section id="lessons" class="view" hidden aria-labelledby="lessons-title">
+      <div class="eyebrow">СЛОВАРЬ</div><div class="page-heading"><div><h1 id="lessons-title">Слова по урокам</h1><p class="lead">Одна тема — один набор для повторения.</p></div><button id="add-lesson" class="primary">Добавить урок</button></div>
+      <label class="search"><span aria-hidden="true">⌕</span><input id="word-search" type="search" placeholder="Найти тему или слово на любом языке" aria-label="Поиск слов и уроков"></label>
+      <div class="lesson-layout"><div id="lesson-list" class="lesson-list" aria-label="Темы уроков"></div><div id="lesson-detail" class="lesson-detail"></div></div>
+    </section>
+    <section id="grammar" class="view" hidden aria-labelledby="grammar-title">
+      <div class="eyebrow">СПРАВОЧНИК</div><div class="page-heading"><div><h1 id="grammar-title">Грамматика</h1><p class="lead">Понятные правила, к которым легко вернуться.</p></div><button id="add-rule" class="primary">Добавить правило</button></div>
+      <label class="search"><span aria-hidden="true">⌕</span><input id="rule-search" type="search" placeholder="Найти правило, конструкцию или пример" aria-label="Поиск правил"></label><div id="rules" class="rules"></div>
+    </section>
+    <footer><span>Изменения сохраняются в этом браузере. «Скачать копию» — для переноса и резервного сохранения.</span><span id="save-status" role="status"></span></footer>
+  </div>
+</main>
+<dialog id="lesson-dialog"><form id="lesson-form"><div class="dialog-heading"><h2 id="lesson-dialog-title">Новый урок</h2><button type="button" class="close quiet" aria-label="Закрыть">×</button></div><label>Тема урока<input name="title" required maxlength="120" placeholder="Например, В кафе"></label><div class="field-grid"><label>Дата<input name="date" type="date" required></label><label>Краткое описание<input name="description" maxlength="250" placeholder="Что изучали на уроке"></label></div><h3>Слова и выражения</h3><p class="muted">Можно сохранить тему без слов и заполнить её позже.</p><div id="word-fields"></div><button type="button" id="add-word" class="secondary">Добавить слово</button><div class="dialog-actions"><button type="button" class="close secondary">Отмена</button><button type="submit" class="primary">Сохранить урок</button></div></form></dialog>
+<dialog id="rule-dialog"><form id="rule-form"><div class="dialog-heading"><h2 id="rule-dialog-title">Новое правило</h2><button type="button" class="close quiet" aria-label="Закрыть">×</button></div><label>Название<input name="title" required maxlength="150" placeholder="Например, Прошедшее время"></label><label>Урок<select name="lessonId" id="rule-lesson"></select></label><label>Объяснение<textarea name="explanation" required rows="3"></textarea></label><label>Конструкция<input name="formula" placeholder="Например, estar + gerundio"></label><label>Пример на испанском<textarea name="example" rows="2"></textarea></label><label>Перевод<textarea name="translation" rows="2"></textarea></label><div class="dialog-actions"><button type="button" class="close secondary">Отмена</button><button type="submit" class="primary">Сохранить правило</button></div></form></dialog>
+<input id="import-file" type="file" accept="application/json,.json" hidden>
+</body></html>
